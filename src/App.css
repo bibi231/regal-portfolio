@@ -1,0 +1,151 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+
+  body {
+    margin: 0;
+    font-family: 'Merriweather', 'Georgia', serif;
+    background: linear-gradient(120deg, #1a2236 0%, #232a3d 100%);
+    color: #f5f5f5;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Merriweather', 'Georgia', serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: linear-gradient(90deg, #0a1833 80%, #c9b037 100%);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  .navbar a {
+    color: #f5f5f5;
+    text-decoration: none;
+    margin: 0 1.2rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .navbar a:hover {
+    color: #c9b037;
+  }
+
+  .btn {
+    background: linear-gradient(90deg, #c9b037 60%, #0a1833 100%);
+    color: #222;
+    border: none;
+    padding: 0.7rem 2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 8px rgba(201,176,55,0.08);
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+
+  .btn:hover {
+    background: #0a1833;
+    color: #c9b037;
+    box-shadow: 0 4px 16px rgba(201,176,55,0.15);
+  }
+
+  .section {
+    margin: 2.5rem 0;
+    padding: 2.5rem 2rem;
+    background: rgba(44,44,60,0.95);
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  }
+
+  .divider {
+    height: 3px;
+    background: linear-gradient(90deg, #c9b037 60%, #0a1833 100%);
+    margin: 2.5rem 0;
+    border-radius: 2px;
+  }
+
+  .card {
+    background: #232a3d;
+    border: 1px solid #c9b037;
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 1.5rem 0;
+    box-shadow: 0 2px 12px rgba(201,176,55,0.08);
+  }
+
+  .input {
+    padding: 0.7rem;
+    border-radius: 6px;
+    border: 1px solid #c9b037;
+    margin-bottom: 1.2rem;
+    background: #232a3d;
+    color: #f5f5f5;
+    font-size: 1rem;
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: #c9b037;
+    background: #1a2236;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 2.5rem 0;
+    background: #232a3d;
+    color: #c9b037;
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+
+  /* Hero section styles */
+  .hero {
+    background: url('/public/assets/regal-bg.jpg') center/cover no-repeat, linear-gradient(120deg, #1a2236 0%, #232a3d 100%);
+    padding: 5rem 2rem 3rem 2rem;
+    text-align: center;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 4px 32px rgba(201,176,55,0.08);
+  }
+
+  .hero-title {
+    font-size: 3rem;
+    color: #c9b037;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  .hero-subtitle {
+    font-size: 1.5rem;
+    color: #f5f5f5;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 700px) {
+    .navbar {
+      padding: 1rem 1rem;
+      flex-direction: column;
+    }
+    .section {
+      padding: 1.2rem 0.5rem;
+    }
+    .hero {
+      padding: 2.5rem 0.5rem 1.5rem 0.5rem;
+      font-size: 2rem;
+    }
+    .hero-title {
+      font-size: 2rem;
+    }
+  }

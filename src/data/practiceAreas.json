@@ -1,0 +1,8 @@
+// src/data/practiceAreas.json
+[
+  { "title": "Corporate & Commercial Law", "description": "Advising companies on legal compliance and contracts." },
+  { "title": "Litigation & Dispute Resolution", "description": "Representing clients in high-profile cases." },
+  { "title": "Legal Advisory & Compliance", "description": "Providing legal strategies for businesses." },
+  { "title": "Real Estate & Property Law", "description": "Handling property transactions and disputes." },
+  { "title": "Intellectual Property", "description": "Protecting clients’ creative and intellectual assets." }
+]
