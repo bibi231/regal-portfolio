@@ -8,15 +8,6 @@ import { motion } from 'framer-motion';
 import { auth, db } from '../firebase';
 import { FaLock, FaEnvelope, FaArrowRight } from 'react-icons/fa';
 
-// Development credentials (for testing only - remove in production)
-const DEV_CREDENTIALS = {
-  email: 'admin@jkgadzama.com',
-  password: 'JKGadmin2024!',
-};
-
-// Check if we're in development mode
-const isDevelopment = import.meta.env.DEV || !import.meta.env.VITE_FIREBASE_API_KEY;
-
 export default function Login({ setUser }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -30,32 +21,6 @@ export default function Login({ setUser }) {
     setLoading(true);
 
     try {
-      // Development mode: use simple credential check
-      if (isDevelopment) {
-        if (email === DEV_CREDENTIALS.email && password === DEV_CREDENTIALS.password) {
-          // Create a mock user object for development
-          const mockUser = {
-            uid: 'dev-admin-001',
-            email: email,
-            displayName: 'Admin User',
-            isDevMode: true,
-          };
-
-          // Store in localStorage for persistence
-          localStorage.setItem('devUser', JSON.stringify(mockUser));
-
-          if (setUser) setUser(mockUser);
-
-          // Force navigation to admin
-          window.location.href = '/admin';
-          return;
-        } else {
-          setError('Invalid email or password.');
-          setLoading(false);
-          return;
-        }
-      }
-
       // Production mode: use Firebase Auth
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
@@ -71,7 +36,7 @@ export default function Login({ setUser }) {
       }
     } catch (err) {
       console.error('Login error:', err);
-      if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password') {
+      if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
         setError('Invalid email or password.');
       } else if (err.code === 'auth/too-many-requests') {
         setError('Too many failed attempts. Please try again later.');

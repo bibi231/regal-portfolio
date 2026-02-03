@@ -17,9 +17,6 @@ import { CasesManager } from "../components/admin/CasesManager";
 import { useAdminData } from "../hooks/useAdminData";
 import { INITIAL_MOCK_CASES, INITIAL_MOCK_TEAM } from "../data/mockData";
 
-// Config
-const isDevelopment = import.meta.env.DEV || !import.meta.env.VITE_FIREBASE_API_KEY;
-
 export default function Admin({ setUser }) {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [isSidebarCollapsed, setSidebarCollapsed] = useState(window.innerWidth < 768);
@@ -43,22 +40,15 @@ export default function Admin({ setUser }) {
 
   // Auth Check
   useEffect(() => {
-    if (isDevelopment) {
-      const devUser = JSON.parse(localStorage.getItem('devUser'));
-      if (!devUser) navigate('/login');
-      else setCurrentUser(devUser);
-    } else {
-      const unsubscribe = auth.onAuthStateChanged(user => {
-        if (!user) navigate('/login');
-        else setCurrentUser(user);
-      });
-      return () => unsubscribe();
-    }
+    const unsubscribe = auth.onAuthStateChanged(user => {
+      if (!user) navigate('/login');
+      else setCurrentUser(user);
+    });
+    return () => unsubscribe();
   }, [navigate]);
 
   const handleLogout = async () => {
-    if (isDevelopment) localStorage.removeItem('devUser');
-    else await signOut(auth);
+    await signOut(auth);
     if (setUser) setUser(null);
     navigate('/login');
   };
