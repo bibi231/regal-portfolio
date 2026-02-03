@@ -1,5 +1,7 @@
 # J-K Gadzama LLP - Digital Portfolio & CMS
 
+![Deployment Status](https://github.com/bibi231/regal-portfolio/actions/workflows/deploy.yml/badge.svg)
+
 A premium, high-performance digital portfolio and Content Management System (CMS) for J-K Gadzama LLP, a premier Nigerian law firm. This platform showcases the firm's expertise, team, case studies, and awards through a sophisticated black and gold legal-themed interface.
 
 ## 🌟 Features
